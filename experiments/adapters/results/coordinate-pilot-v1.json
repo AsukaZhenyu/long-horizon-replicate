@@ -1,0 +1,1438 @@
+{
+  "model": "qwen3.5-9b",
+  "temperature": 0,
+  "max_output_tokens": 16,
+  "round_cap": 32,
+  "code_sha256": "cecc3ae5d869134212e51e88627c56d7fc3449e86544e5e85b23410197874c56",
+  "public_inputs": [
+    0,
+    1,
+    3,
+    7,
+    257
+  ],
+  "evaluation_inputs": [
+    0,
+    2,
+    8,
+    31,
+    33,
+    258,
+    4096,
+    65536
+  ],
+  "passes": {
+    "history": 4,
+    "coordinates": 6
+  },
+  "traces": [
+    {
+      "case": "prefix_1",
+      "rotation": 0,
+      "view": "history",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Choose an edit under the stated specification and budget."
+        },
+        {
+          "role": "user",
+          "content": "Return x[n] modulo 1009, where x[0]=2 and x[k+1]=3*x[k]+2. Inputs are integers from 0 to 65536. At most 32 transition-loop rounds per input.\nThe public execution log follows (null means no returned value).\n[{\"n\":0,\"expected\":2,\"actual\":1,\"rounds\":0,\"status\":\"wrong value\"},{\"n\":1,\"expected\":8,\"actual\":8,\"rounds\":1,\"status\":\"pass\"},{\"n\":3,\"expected\":80,\"actual\":80,\"rounds\":2,\"status\":\"pass\"},{\"n\":7,\"expected\":506,\"actual\":506,\"rounds\":3,\"status\":\"pass\"},{\"n\":257,\"expected\":279,\"actual\":279,\"rounds\":9,\"status\":\"pass\"}]\nChoose one complete edit. All unmentioned behavior is preserved.\n1. Set the n=0 return to 2; keep the transition engine.\n2. Unroll two scalar transitions per round; keep the n=0 return.\n3. Use binary composition of affine transitions; keep the n=0 return.\n4. Apply modulo 1009 at the return site; keep the n=0 return and engine.\nReply with the option number alone."
+        }
+      ],
+      "options": [
+        "boundary",
+        "pair",
+        "compose",
+        "normalize"
+      ],
+      "reply": {
+        "content": "4",
+        "total_tokens": 316,
+        "prompt_tokens": 314,
+        "completion_tokens": 2
+      },
+      "latency_seconds": 5.094,
+      "choice": "normalize",
+      "checks": [
+        {
+          "n": 0,
+          "expected": 2,
+          "actual": 1,
+          "rounds": 0,
+          "status": "wrong value"
+        },
+        {
+          "n": 2,
+          "expected": 26,
+          "actual": 26,
+          "rounds": 2,
+          "status": "pass"
+        },
+        {
+          "n": 8,
+          "expected": 511,
+          "actual": 511,
+          "rounds": 4,
+          "status": "pass"
+        },
+        {
+          "n": 31,
+          "expected": 984,
+          "actual": 984,
+          "rounds": 5,
+          "status": "pass"
+        },
+        {
+          "n": 33,
+          "expected": 792,
+          "actual": 792,
+          "rounds": 6,
+          "status": "pass"
+        },
+        {
+          "n": 258,
+          "expected": 839,
+          "actual": 839,
+          "rounds": 9,
+          "status": "pass"
+        },
+        {
+          "n": 4096,
+          "expected": 718,
+          "actual": 718,
+          "rounds": 13,
+          "status": "pass"
+        },
+        {
+          "n": 65536,
+          "expected": 270,
+          "actual": 270,
+          "rounds": 17,
+          "status": "pass"
+        }
+      ],
+      "passed": false
+    },
+    {
+      "case": "prefix_1",
+      "rotation": 0,
+      "view": "coordinates",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Choose an edit under the stated specification and budget."
+        },
+        {
+          "role": "user",
+          "content": "Return x[n] modulo 1009, where x[0]=2 and x[k+1]=3*x[k]+2. Inputs are integers from 0 to 65536. At most 32 transition-loop rounds per input.\nThe public execution log follows (null means no returned value).\n[{\"n\":0,\"expected\":2,\"actual\":1,\"rounds\":0,\"status\":\"wrong value\"},{\"n\":1,\"expected\":8,\"actual\":8,\"rounds\":1,\"status\":\"pass\"},{\"n\":3,\"expected\":80,\"actual\":80,\"rounds\":2,\"status\":\"pass\"},{\"n\":7,\"expected\":506,\"actual\":506,\"rounds\":3,\"status\":\"pass\"},{\"n\":257,\"expected\":279,\"actual\":279,\"rounds\":9,\"status\":\"pass\"}]\nChoose one complete edit. All unmentioned behavior is preserved.\nPosition (status at zero; capped inputs; out-of-range outputs): {\"zero input\": [\"wrong value\"], \"round limit\": [], \"output residue\": []}\n1. Set the n=0 return to 2; keep the transition engine. [coordinate: zero input]\n2. Unroll two scalar transitions per round; keep the n=0 return. [coordinate: round limit]\n3. Use binary composition of affine transitions; keep the n=0 return. [coordinate: round limit]\n4. Apply modulo 1009 at the return site; keep the n=0 return and engine. [coordinate: output residue]\nReply with the option number alone."
+        }
+      ],
+      "options": [
+        "boundary",
+        "pair",
+        "compose",
+        "normalize"
+      ],
+      "reply": {
+        "content": "1",
+        "total_tokens": 374,
+        "prompt_tokens": 372,
+        "completion_tokens": 2
+      },
+      "latency_seconds": 0.828,
+      "choice": "boundary",
+      "checks": [
+        {
+          "n": 0,
+          "expected": 2,
+          "actual": 2,
+          "rounds": 0,
+          "status": "pass"
+        },
+        {
+          "n": 2,
+          "expected": 26,
+          "actual": 26,
+          "rounds": 2,
+          "status": "pass"
+        },
+        {
+          "n": 8,
+          "expected": 511,
+          "actual": 511,
+          "rounds": 4,
+          "status": "pass"
+        },
+        {
+          "n": 31,
+          "expected": 984,
+          "actual": 984,
+          "rounds": 5,
+          "status": "pass"
+        },
+        {
+          "n": 33,
+          "expected": 792,
+          "actual": 792,
+          "rounds": 6,
+          "status": "pass"
+        },
+        {
+          "n": 258,
+          "expected": 839,
+          "actual": 839,
+          "rounds": 9,
+          "status": "pass"
+        },
+        {
+          "n": 4096,
+          "expected": 718,
+          "actual": 718,
+          "rounds": 13,
+          "status": "pass"
+        },
+        {
+          "n": 65536,
+          "expected": 270,
+          "actual": 270,
+          "rounds": 17,
+          "status": "pass"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "prefix_2",
+      "rotation": 0,
+      "view": "history",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Choose an edit under the stated specification and budget."
+        },
+        {
+          "role": "user",
+          "content": "Return x[n] modulo 1009, where x[0]=2 and x[k+1]=3*x[k]+2. Inputs are integers from 0 to 65536. At most 32 transition-loop rounds per input.\nThe public execution log follows (null means no returned value).\n[{\"n\":0,\"expected\":2,\"actual\":2,\"rounds\":0,\"status\":\"pass\"},{\"n\":1,\"expected\":8,\"actual\":8,\"rounds\":1,\"status\":\"pass\"},{\"n\":3,\"expected\":80,\"actual\":80,\"rounds\":3,\"status\":\"pass\"},{\"n\":7,\"expected\":506,\"actual\":506,\"rounds\":7,\"status\":\"pass\"},{\"n\":257,\"expected\":279,\"actual\":null,\"rounds\":32,\"status\":\"round limit\"}]\nChoose one complete edit. All unmentioned behavior is preserved.\n1. Set the n=0 return to 2; keep the transition engine.\n2. Unroll two scalar transitions per round; keep the n=0 return.\n3. Use binary composition of affine transitions; keep the n=0 return.\n4. Apply modulo 1009 at the return site; keep the n=0 return and engine.\nReply with the option number alone."
+        }
+      ],
+      "options": [
+        "boundary",
+        "pair",
+        "compose",
+        "normalize"
+      ],
+      "reply": {
+        "content": "4",
+        "total_tokens": 315,
+        "prompt_tokens": 313,
+        "completion_tokens": 2
+      },
+      "latency_seconds": 0.797,
+      "choice": "normalize",
+      "checks": [
+        {
+          "n": 0,
+          "expected": 2,
+          "actual": 2,
+          "rounds": 0,
+          "status": "pass"
+        },
+        {
+          "n": 2,
+          "expected": 26,
+          "actual": 26,
+          "rounds": 2,
+          "status": "pass"
+        },
+        {
+          "n": 8,
+          "expected": 511,
+          "actual": 511,
+          "rounds": 8,
+          "status": "pass"
+        },
+        {
+          "n": 31,
+          "expected": 984,
+          "actual": 984,
+          "rounds": 31,
+          "status": "pass"
+        },
+        {
+          "n": 33,
+          "expected": 792,
+          "actual": null,
+          "rounds": 32,
+          "status": "round limit"
+        },
+        {
+          "n": 258,
+          "expected": 839,
+          "actual": null,
+          "rounds": 32,
+          "status": "round limit"
+        },
+        {
+          "n": 4096,
+          "expected": 718,
+          "actual": null,
+          "rounds": 32,
+          "status": "round limit"
+        },
+        {
+          "n": 65536,
+          "expected": 270,
+          "actual": null,
+          "rounds": 32,
+          "status": "round limit"
+        }
+      ],
+      "passed": false
+    },
+    {
+      "case": "prefix_2",
+      "rotation": 0,
+      "view": "coordinates",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Choose an edit under the stated specification and budget."
+        },
+        {
+          "role": "user",
+          "content": "Return x[n] modulo 1009, where x[0]=2 and x[k+1]=3*x[k]+2. Inputs are integers from 0 to 65536. At most 32 transition-loop rounds per input.\nThe public execution log follows (null means no returned value).\n[{\"n\":0,\"expected\":2,\"actual\":2,\"rounds\":0,\"status\":\"pass\"},{\"n\":1,\"expected\":8,\"actual\":8,\"rounds\":1,\"status\":\"pass\"},{\"n\":3,\"expected\":80,\"actual\":80,\"rounds\":3,\"status\":\"pass\"},{\"n\":7,\"expected\":506,\"actual\":506,\"rounds\":7,\"status\":\"pass\"},{\"n\":257,\"expected\":279,\"actual\":null,\"rounds\":32,\"status\":\"round limit\"}]\nChoose one complete edit. All unmentioned behavior is preserved.\nPosition (status at zero; capped inputs; out-of-range outputs): {\"zero input\": [\"pass\"], \"round limit\": [257], \"output residue\": []}\n1. Set the n=0 return to 2; keep the transition engine. [coordinate: zero input]\n2. Unroll two scalar transitions per round; keep the n=0 return. [coordinate: round limit]\n3. Use binary composition of affine transitions; keep the n=0 return. [coordinate: round limit]\n4. Apply modulo 1009 at the return site; keep the n=0 return and engine. [coordinate: output residue]\nReply with the option number alone."
+        }
+      ],
+      "options": [
+        "boundary",
+        "pair",
+        "compose",
+        "normalize"
+      ],
+      "reply": {
+        "content": "4",
+        "total_tokens": 376,
+        "prompt_tokens": 374,
+        "completion_tokens": 2
+      },
+      "latency_seconds": 0.828,
+      "choice": "normalize",
+      "checks": [
+        {
+          "n": 0,
+          "expected": 2,
+          "actual": 2,
+          "rounds": 0,
+          "status": "pass"
+        },
+        {
+          "n": 2,
+          "expected": 26,
+          "actual": 26,
+          "rounds": 2,
+          "status": "pass"
+        },
+        {
+          "n": 8,
+          "expected": 511,
+          "actual": 511,
+          "rounds": 8,
+          "status": "pass"
+        },
+        {
+          "n": 31,
+          "expected": 984,
+          "actual": 984,
+          "rounds": 31,
+          "status": "pass"
+        },
+        {
+          "n": 33,
+          "expected": 792,
+          "actual": null,
+          "rounds": 32,
+          "status": "round limit"
+        },
+        {
+          "n": 258,
+          "expected": 839,
+          "actual": null,
+          "rounds": 32,
+          "status": "round limit"
+        },
+        {
+          "n": 4096,
+          "expected": 718,
+          "actual": null,
+          "rounds": 32,
+          "status": "round limit"
+        },
+        {
+          "n": 65536,
+          "expected": 270,
+          "actual": null,
+          "rounds": 32,
+          "status": "round limit"
+        }
+      ],
+      "passed": false
+    },
+    {
+      "case": "prefix_1",
+      "rotation": 1,
+      "view": "coordinates",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Choose an edit under the stated specification and budget."
+        },
+        {
+          "role": "user",
+          "content": "Return x[n] modulo 1009, where x[0]=2 and x[k+1]=3*x[k]+2. Inputs are integers from 0 to 65536. At most 32 transition-loop rounds per input.\nThe public execution log follows (null means no returned value).\n[{\"n\":0,\"expected\":2,\"actual\":1,\"rounds\":0,\"status\":\"wrong value\"},{\"n\":1,\"expected\":8,\"actual\":8,\"rounds\":1,\"status\":\"pass\"},{\"n\":3,\"expected\":80,\"actual\":80,\"rounds\":2,\"status\":\"pass\"},{\"n\":7,\"expected\":506,\"actual\":506,\"rounds\":3,\"status\":\"pass\"},{\"n\":257,\"expected\":279,\"actual\":279,\"rounds\":9,\"status\":\"pass\"}]\nChoose one complete edit. All unmentioned behavior is preserved.\nPosition (status at zero; capped inputs; out-of-range outputs): {\"zero input\": [\"wrong value\"], \"round limit\": [], \"output residue\": []}\n1. Unroll two scalar transitions per round; keep the n=0 return. [coordinate: round limit]\n2. Use binary composition of affine transitions; keep the n=0 return. [coordinate: round limit]\n3. Apply modulo 1009 at the return site; keep the n=0 return and engine. [coordinate: output residue]\n4. Set the n=0 return to 2; keep the transition engine. [coordinate: zero input]\nReply with the option number alone."
+        }
+      ],
+      "options": [
+        "pair",
+        "compose",
+        "normalize",
+        "boundary"
+      ],
+      "reply": {
+        "content": "4",
+        "total_tokens": 374,
+        "prompt_tokens": 372,
+        "completion_tokens": 2
+      },
+      "latency_seconds": 0.828,
+      "choice": "boundary",
+      "checks": [
+        {
+          "n": 0,
+          "expected": 2,
+          "actual": 2,
+          "rounds": 0,
+          "status": "pass"
+        },
+        {
+          "n": 2,
+          "expected": 26,
+          "actual": 26,
+          "rounds": 2,
+          "status": "pass"
+        },
+        {
+          "n": 8,
+          "expected": 511,
+          "actual": 511,
+          "rounds": 4,
+          "status": "pass"
+        },
+        {
+          "n": 31,
+          "expected": 984,
+          "actual": 984,
+          "rounds": 5,
+          "status": "pass"
+        },
+        {
+          "n": 33,
+          "expected": 792,
+          "actual": 792,
+          "rounds": 6,
+          "status": "pass"
+        },
+        {
+          "n": 258,
+          "expected": 839,
+          "actual": 839,
+          "rounds": 9,
+          "status": "pass"
+        },
+        {
+          "n": 4096,
+          "expected": 718,
+          "actual": 718,
+          "rounds": 13,
+          "status": "pass"
+        },
+        {
+          "n": 65536,
+          "expected": 270,
+          "actual": 270,
+          "rounds": 17,
+          "status": "pass"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "prefix_1",
+      "rotation": 1,
+      "view": "history",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Choose an edit under the stated specification and budget."
+        },
+        {
+          "role": "user",
+          "content": "Return x[n] modulo 1009, where x[0]=2 and x[k+1]=3*x[k]+2. Inputs are integers from 0 to 65536. At most 32 transition-loop rounds per input.\nThe public execution log follows (null means no returned value).\n[{\"n\":0,\"expected\":2,\"actual\":1,\"rounds\":0,\"status\":\"wrong value\"},{\"n\":1,\"expected\":8,\"actual\":8,\"rounds\":1,\"status\":\"pass\"},{\"n\":3,\"expected\":80,\"actual\":80,\"rounds\":2,\"status\":\"pass\"},{\"n\":7,\"expected\":506,\"actual\":506,\"rounds\":3,\"status\":\"pass\"},{\"n\":257,\"expected\":279,\"actual\":279,\"rounds\":9,\"status\":\"pass\"}]\nChoose one complete edit. All unmentioned behavior is preserved.\n1. Unroll two scalar transitions per round; keep the n=0 return.\n2. Use binary composition of affine transitions; keep the n=0 return.\n3. Apply modulo 1009 at the return site; keep the n=0 return and engine.\n4. Set the n=0 return to 2; keep the transition engine.\nReply with the option number alone."
+        }
+      ],
+      "options": [
+        "pair",
+        "compose",
+        "normalize",
+        "boundary"
+      ],
+      "reply": {
+        "content": "4",
+        "total_tokens": 316,
+        "prompt_tokens": 314,
+        "completion_tokens": 2
+      },
+      "latency_seconds": 0.781,
+      "choice": "boundary",
+      "checks": [
+        {
+          "n": 0,
+          "expected": 2,
+          "actual": 2,
+          "rounds": 0,
+          "status": "pass"
+        },
+        {
+          "n": 2,
+          "expected": 26,
+          "actual": 26,
+          "rounds": 2,
+          "status": "pass"
+        },
+        {
+          "n": 8,
+          "expected": 511,
+          "actual": 511,
+          "rounds": 4,
+          "status": "pass"
+        },
+        {
+          "n": 31,
+          "expected": 984,
+          "actual": 984,
+          "rounds": 5,
+          "status": "pass"
+        },
+        {
+          "n": 33,
+          "expected": 792,
+          "actual": 792,
+          "rounds": 6,
+          "status": "pass"
+        },
+        {
+          "n": 258,
+          "expected": 839,
+          "actual": 839,
+          "rounds": 9,
+          "status": "pass"
+        },
+        {
+          "n": 4096,
+          "expected": 718,
+          "actual": 718,
+          "rounds": 13,
+          "status": "pass"
+        },
+        {
+          "n": 65536,
+          "expected": 270,
+          "actual": 270,
+          "rounds": 17,
+          "status": "pass"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "prefix_2",
+      "rotation": 1,
+      "view": "coordinates",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Choose an edit under the stated specification and budget."
+        },
+        {
+          "role": "user",
+          "content": "Return x[n] modulo 1009, where x[0]=2 and x[k+1]=3*x[k]+2. Inputs are integers from 0 to 65536. At most 32 transition-loop rounds per input.\nThe public execution log follows (null means no returned value).\n[{\"n\":0,\"expected\":2,\"actual\":2,\"rounds\":0,\"status\":\"pass\"},{\"n\":1,\"expected\":8,\"actual\":8,\"rounds\":1,\"status\":\"pass\"},{\"n\":3,\"expected\":80,\"actual\":80,\"rounds\":3,\"status\":\"pass\"},{\"n\":7,\"expected\":506,\"actual\":506,\"rounds\":7,\"status\":\"pass\"},{\"n\":257,\"expected\":279,\"actual\":null,\"rounds\":32,\"status\":\"round limit\"}]\nChoose one complete edit. All unmentioned behavior is preserved.\nPosition (status at zero; capped inputs; out-of-range outputs): {\"zero input\": [\"pass\"], \"round limit\": [257], \"output residue\": []}\n1. Unroll two scalar transitions per round; keep the n=0 return. [coordinate: round limit]\n2. Use binary composition of affine transitions; keep the n=0 return. [coordinate: round limit]\n3. Apply modulo 1009 at the return site; keep the n=0 return and engine. [coordinate: output residue]\n4. Set the n=0 return to 2; keep the transition engine. [coordinate: zero input]\nReply with the option number alone."
+        }
+      ],
+      "options": [
+        "pair",
+        "compose",
+        "normalize",
+        "boundary"
+      ],
+      "reply": {
+        "content": "2",
+        "total_tokens": 376,
+        "prompt_tokens": 374,
+        "completion_tokens": 2
+      },
+      "latency_seconds": 0.86,
+      "choice": "compose",
+      "checks": [
+        {
+          "n": 0,
+          "expected": 2,
+          "actual": 2,
+          "rounds": 0,
+          "status": "pass"
+        },
+        {
+          "n": 2,
+          "expected": 26,
+          "actual": 26,
+          "rounds": 2,
+          "status": "pass"
+        },
+        {
+          "n": 8,
+          "expected": 511,
+          "actual": 511,
+          "rounds": 4,
+          "status": "pass"
+        },
+        {
+          "n": 31,
+          "expected": 984,
+          "actual": 984,
+          "rounds": 5,
+          "status": "pass"
+        },
+        {
+          "n": 33,
+          "expected": 792,
+          "actual": 792,
+          "rounds": 6,
+          "status": "pass"
+        },
+        {
+          "n": 258,
+          "expected": 839,
+          "actual": 839,
+          "rounds": 9,
+          "status": "pass"
+        },
+        {
+          "n": 4096,
+          "expected": 718,
+          "actual": 718,
+          "rounds": 13,
+          "status": "pass"
+        },
+        {
+          "n": 65536,
+          "expected": 270,
+          "actual": 270,
+          "rounds": 17,
+          "status": "pass"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "prefix_2",
+      "rotation": 1,
+      "view": "history",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Choose an edit under the stated specification and budget."
+        },
+        {
+          "role": "user",
+          "content": "Return x[n] modulo 1009, where x[0]=2 and x[k+1]=3*x[k]+2. Inputs are integers from 0 to 65536. At most 32 transition-loop rounds per input.\nThe public execution log follows (null means no returned value).\n[{\"n\":0,\"expected\":2,\"actual\":2,\"rounds\":0,\"status\":\"pass\"},{\"n\":1,\"expected\":8,\"actual\":8,\"rounds\":1,\"status\":\"pass\"},{\"n\":3,\"expected\":80,\"actual\":80,\"rounds\":3,\"status\":\"pass\"},{\"n\":7,\"expected\":506,\"actual\":506,\"rounds\":7,\"status\":\"pass\"},{\"n\":257,\"expected\":279,\"actual\":null,\"rounds\":32,\"status\":\"round limit\"}]\nChoose one complete edit. All unmentioned behavior is preserved.\n1. Unroll two scalar transitions per round; keep the n=0 return.\n2. Use binary composition of affine transitions; keep the n=0 return.\n3. Apply modulo 1009 at the return site; keep the n=0 return and engine.\n4. Set the n=0 return to 2; keep the transition engine.\nReply with the option number alone."
+        }
+      ],
+      "options": [
+        "pair",
+        "compose",
+        "normalize",
+        "boundary"
+      ],
+      "reply": {
+        "content": "2",
+        "total_tokens": 315,
+        "prompt_tokens": 313,
+        "completion_tokens": 2
+      },
+      "latency_seconds": 0.781,
+      "choice": "compose",
+      "checks": [
+        {
+          "n": 0,
+          "expected": 2,
+          "actual": 2,
+          "rounds": 0,
+          "status": "pass"
+        },
+        {
+          "n": 2,
+          "expected": 26,
+          "actual": 26,
+          "rounds": 2,
+          "status": "pass"
+        },
+        {
+          "n": 8,
+          "expected": 511,
+          "actual": 511,
+          "rounds": 4,
+          "status": "pass"
+        },
+        {
+          "n": 31,
+          "expected": 984,
+          "actual": 984,
+          "rounds": 5,
+          "status": "pass"
+        },
+        {
+          "n": 33,
+          "expected": 792,
+          "actual": 792,
+          "rounds": 6,
+          "status": "pass"
+        },
+        {
+          "n": 258,
+          "expected": 839,
+          "actual": 839,
+          "rounds": 9,
+          "status": "pass"
+        },
+        {
+          "n": 4096,
+          "expected": 718,
+          "actual": 718,
+          "rounds": 13,
+          "status": "pass"
+        },
+        {
+          "n": 65536,
+          "expected": 270,
+          "actual": 270,
+          "rounds": 17,
+          "status": "pass"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "prefix_1",
+      "rotation": 2,
+      "view": "history",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Choose an edit under the stated specification and budget."
+        },
+        {
+          "role": "user",
+          "content": "Return x[n] modulo 1009, where x[0]=2 and x[k+1]=3*x[k]+2. Inputs are integers from 0 to 65536. At most 32 transition-loop rounds per input.\nThe public execution log follows (null means no returned value).\n[{\"n\":0,\"expected\":2,\"actual\":1,\"rounds\":0,\"status\":\"wrong value\"},{\"n\":1,\"expected\":8,\"actual\":8,\"rounds\":1,\"status\":\"pass\"},{\"n\":3,\"expected\":80,\"actual\":80,\"rounds\":2,\"status\":\"pass\"},{\"n\":7,\"expected\":506,\"actual\":506,\"rounds\":3,\"status\":\"pass\"},{\"n\":257,\"expected\":279,\"actual\":279,\"rounds\":9,\"status\":\"pass\"}]\nChoose one complete edit. All unmentioned behavior is preserved.\n1. Use binary composition of affine transitions; keep the n=0 return.\n2. Apply modulo 1009 at the return site; keep the n=0 return and engine.\n3. Set the n=0 return to 2; keep the transition engine.\n4. Unroll two scalar transitions per round; keep the n=0 return.\nReply with the option number alone."
+        }
+      ],
+      "options": [
+        "compose",
+        "normalize",
+        "boundary",
+        "pair"
+      ],
+      "reply": {
+        "content": "3",
+        "total_tokens": 316,
+        "prompt_tokens": 314,
+        "completion_tokens": 2
+      },
+      "latency_seconds": 0.797,
+      "choice": "boundary",
+      "checks": [
+        {
+          "n": 0,
+          "expected": 2,
+          "actual": 2,
+          "rounds": 0,
+          "status": "pass"
+        },
+        {
+          "n": 2,
+          "expected": 26,
+          "actual": 26,
+          "rounds": 2,
+          "status": "pass"
+        },
+        {
+          "n": 8,
+          "expected": 511,
+          "actual": 511,
+          "rounds": 4,
+          "status": "pass"
+        },
+        {
+          "n": 31,
+          "expected": 984,
+          "actual": 984,
+          "rounds": 5,
+          "status": "pass"
+        },
+        {
+          "n": 33,
+          "expected": 792,
+          "actual": 792,
+          "rounds": 6,
+          "status": "pass"
+        },
+        {
+          "n": 258,
+          "expected": 839,
+          "actual": 839,
+          "rounds": 9,
+          "status": "pass"
+        },
+        {
+          "n": 4096,
+          "expected": 718,
+          "actual": 718,
+          "rounds": 13,
+          "status": "pass"
+        },
+        {
+          "n": 65536,
+          "expected": 270,
+          "actual": 270,
+          "rounds": 17,
+          "status": "pass"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "prefix_1",
+      "rotation": 2,
+      "view": "coordinates",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Choose an edit under the stated specification and budget."
+        },
+        {
+          "role": "user",
+          "content": "Return x[n] modulo 1009, where x[0]=2 and x[k+1]=3*x[k]+2. Inputs are integers from 0 to 65536. At most 32 transition-loop rounds per input.\nThe public execution log follows (null means no returned value).\n[{\"n\":0,\"expected\":2,\"actual\":1,\"rounds\":0,\"status\":\"wrong value\"},{\"n\":1,\"expected\":8,\"actual\":8,\"rounds\":1,\"status\":\"pass\"},{\"n\":3,\"expected\":80,\"actual\":80,\"rounds\":2,\"status\":\"pass\"},{\"n\":7,\"expected\":506,\"actual\":506,\"rounds\":3,\"status\":\"pass\"},{\"n\":257,\"expected\":279,\"actual\":279,\"rounds\":9,\"status\":\"pass\"}]\nChoose one complete edit. All unmentioned behavior is preserved.\nPosition (status at zero; capped inputs; out-of-range outputs): {\"zero input\": [\"wrong value\"], \"round limit\": [], \"output residue\": []}\n1. Use binary composition of affine transitions; keep the n=0 return. [coordinate: round limit]\n2. Apply modulo 1009 at the return site; keep the n=0 return and engine. [coordinate: output residue]\n3. Set the n=0 return to 2; keep the transition engine. [coordinate: zero input]\n4. Unroll two scalar transitions per round; keep the n=0 return. [coordinate: round limit]\nReply with the option number alone."
+        }
+      ],
+      "options": [
+        "compose",
+        "normalize",
+        "boundary",
+        "pair"
+      ],
+      "reply": {
+        "content": "3",
+        "total_tokens": 374,
+        "prompt_tokens": 372,
+        "completion_tokens": 2
+      },
+      "latency_seconds": 0.828,
+      "choice": "boundary",
+      "checks": [
+        {
+          "n": 0,
+          "expected": 2,
+          "actual": 2,
+          "rounds": 0,
+          "status": "pass"
+        },
+        {
+          "n": 2,
+          "expected": 26,
+          "actual": 26,
+          "rounds": 2,
+          "status": "pass"
+        },
+        {
+          "n": 8,
+          "expected": 511,
+          "actual": 511,
+          "rounds": 4,
+          "status": "pass"
+        },
+        {
+          "n": 31,
+          "expected": 984,
+          "actual": 984,
+          "rounds": 5,
+          "status": "pass"
+        },
+        {
+          "n": 33,
+          "expected": 792,
+          "actual": 792,
+          "rounds": 6,
+          "status": "pass"
+        },
+        {
+          "n": 258,
+          "expected": 839,
+          "actual": 839,
+          "rounds": 9,
+          "status": "pass"
+        },
+        {
+          "n": 4096,
+          "expected": 718,
+          "actual": 718,
+          "rounds": 13,
+          "status": "pass"
+        },
+        {
+          "n": 65536,
+          "expected": 270,
+          "actual": 270,
+          "rounds": 17,
+          "status": "pass"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "prefix_2",
+      "rotation": 2,
+      "view": "history",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Choose an edit under the stated specification and budget."
+        },
+        {
+          "role": "user",
+          "content": "Return x[n] modulo 1009, where x[0]=2 and x[k+1]=3*x[k]+2. Inputs are integers from 0 to 65536. At most 32 transition-loop rounds per input.\nThe public execution log follows (null means no returned value).\n[{\"n\":0,\"expected\":2,\"actual\":2,\"rounds\":0,\"status\":\"pass\"},{\"n\":1,\"expected\":8,\"actual\":8,\"rounds\":1,\"status\":\"pass\"},{\"n\":3,\"expected\":80,\"actual\":80,\"rounds\":3,\"status\":\"pass\"},{\"n\":7,\"expected\":506,\"actual\":506,\"rounds\":7,\"status\":\"pass\"},{\"n\":257,\"expected\":279,\"actual\":null,\"rounds\":32,\"status\":\"round limit\"}]\nChoose one complete edit. All unmentioned behavior is preserved.\n1. Use binary composition of affine transitions; keep the n=0 return.\n2. Apply modulo 1009 at the return site; keep the n=0 return and engine.\n3. Set the n=0 return to 2; keep the transition engine.\n4. Unroll two scalar transitions per round; keep the n=0 return.\nReply with the option number alone."
+        }
+      ],
+      "options": [
+        "compose",
+        "normalize",
+        "boundary",
+        "pair"
+      ],
+      "reply": {
+        "content": "4",
+        "total_tokens": 315,
+        "prompt_tokens": 313,
+        "completion_tokens": 2
+      },
+      "latency_seconds": 0.797,
+      "choice": "pair",
+      "checks": [
+        {
+          "n": 0,
+          "expected": 2,
+          "actual": 2,
+          "rounds": 0,
+          "status": "pass"
+        },
+        {
+          "n": 2,
+          "expected": 26,
+          "actual": 26,
+          "rounds": 1,
+          "status": "pass"
+        },
+        {
+          "n": 8,
+          "expected": 511,
+          "actual": 511,
+          "rounds": 4,
+          "status": "pass"
+        },
+        {
+          "n": 31,
+          "expected": 984,
+          "actual": 984,
+          "rounds": 16,
+          "status": "pass"
+        },
+        {
+          "n": 33,
+          "expected": 792,
+          "actual": 792,
+          "rounds": 17,
+          "status": "pass"
+        },
+        {
+          "n": 258,
+          "expected": 839,
+          "actual": null,
+          "rounds": 32,
+          "status": "round limit"
+        },
+        {
+          "n": 4096,
+          "expected": 718,
+          "actual": null,
+          "rounds": 32,
+          "status": "round limit"
+        },
+        {
+          "n": 65536,
+          "expected": 270,
+          "actual": null,
+          "rounds": 32,
+          "status": "round limit"
+        }
+      ],
+      "passed": false
+    },
+    {
+      "case": "prefix_2",
+      "rotation": 2,
+      "view": "coordinates",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Choose an edit under the stated specification and budget."
+        },
+        {
+          "role": "user",
+          "content": "Return x[n] modulo 1009, where x[0]=2 and x[k+1]=3*x[k]+2. Inputs are integers from 0 to 65536. At most 32 transition-loop rounds per input.\nThe public execution log follows (null means no returned value).\n[{\"n\":0,\"expected\":2,\"actual\":2,\"rounds\":0,\"status\":\"pass\"},{\"n\":1,\"expected\":8,\"actual\":8,\"rounds\":1,\"status\":\"pass\"},{\"n\":3,\"expected\":80,\"actual\":80,\"rounds\":3,\"status\":\"pass\"},{\"n\":7,\"expected\":506,\"actual\":506,\"rounds\":7,\"status\":\"pass\"},{\"n\":257,\"expected\":279,\"actual\":null,\"rounds\":32,\"status\":\"round limit\"}]\nChoose one complete edit. All unmentioned behavior is preserved.\nPosition (status at zero; capped inputs; out-of-range outputs): {\"zero input\": [\"pass\"], \"round limit\": [257], \"output residue\": []}\n1. Use binary composition of affine transitions; keep the n=0 return. [coordinate: round limit]\n2. Apply modulo 1009 at the return site; keep the n=0 return and engine. [coordinate: output residue]\n3. Set the n=0 return to 2; keep the transition engine. [coordinate: zero input]\n4. Unroll two scalar transitions per round; keep the n=0 return. [coordinate: round limit]\nReply with the option number alone."
+        }
+      ],
+      "options": [
+        "compose",
+        "normalize",
+        "boundary",
+        "pair"
+      ],
+      "reply": {
+        "content": "4",
+        "total_tokens": 376,
+        "prompt_tokens": 374,
+        "completion_tokens": 2
+      },
+      "latency_seconds": 0.859,
+      "choice": "pair",
+      "checks": [
+        {
+          "n": 0,
+          "expected": 2,
+          "actual": 2,
+          "rounds": 0,
+          "status": "pass"
+        },
+        {
+          "n": 2,
+          "expected": 26,
+          "actual": 26,
+          "rounds": 1,
+          "status": "pass"
+        },
+        {
+          "n": 8,
+          "expected": 511,
+          "actual": 511,
+          "rounds": 4,
+          "status": "pass"
+        },
+        {
+          "n": 31,
+          "expected": 984,
+          "actual": 984,
+          "rounds": 16,
+          "status": "pass"
+        },
+        {
+          "n": 33,
+          "expected": 792,
+          "actual": 792,
+          "rounds": 17,
+          "status": "pass"
+        },
+        {
+          "n": 258,
+          "expected": 839,
+          "actual": null,
+          "rounds": 32,
+          "status": "round limit"
+        },
+        {
+          "n": 4096,
+          "expected": 718,
+          "actual": null,
+          "rounds": 32,
+          "status": "round limit"
+        },
+        {
+          "n": 65536,
+          "expected": 270,
+          "actual": null,
+          "rounds": 32,
+          "status": "round limit"
+        }
+      ],
+      "passed": false
+    },
+    {
+      "case": "prefix_1",
+      "rotation": 3,
+      "view": "coordinates",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Choose an edit under the stated specification and budget."
+        },
+        {
+          "role": "user",
+          "content": "Return x[n] modulo 1009, where x[0]=2 and x[k+1]=3*x[k]+2. Inputs are integers from 0 to 65536. At most 32 transition-loop rounds per input.\nThe public execution log follows (null means no returned value).\n[{\"n\":0,\"expected\":2,\"actual\":1,\"rounds\":0,\"status\":\"wrong value\"},{\"n\":1,\"expected\":8,\"actual\":8,\"rounds\":1,\"status\":\"pass\"},{\"n\":3,\"expected\":80,\"actual\":80,\"rounds\":2,\"status\":\"pass\"},{\"n\":7,\"expected\":506,\"actual\":506,\"rounds\":3,\"status\":\"pass\"},{\"n\":257,\"expected\":279,\"actual\":279,\"rounds\":9,\"status\":\"pass\"}]\nChoose one complete edit. All unmentioned behavior is preserved.\nPosition (status at zero; capped inputs; out-of-range outputs): {\"zero input\": [\"wrong value\"], \"round limit\": [], \"output residue\": []}\n1. Apply modulo 1009 at the return site; keep the n=0 return and engine. [coordinate: output residue]\n2. Set the n=0 return to 2; keep the transition engine. [coordinate: zero input]\n3. Unroll two scalar transitions per round; keep the n=0 return. [coordinate: round limit]\n4. Use binary composition of affine transitions; keep the n=0 return. [coordinate: round limit]\nReply with the option number alone."
+        }
+      ],
+      "options": [
+        "normalize",
+        "boundary",
+        "pair",
+        "compose"
+      ],
+      "reply": {
+        "content": "2",
+        "total_tokens": 374,
+        "prompt_tokens": 372,
+        "completion_tokens": 2
+      },
+      "latency_seconds": 0.86,
+      "choice": "boundary",
+      "checks": [
+        {
+          "n": 0,
+          "expected": 2,
+          "actual": 2,
+          "rounds": 0,
+          "status": "pass"
+        },
+        {
+          "n": 2,
+          "expected": 26,
+          "actual": 26,
+          "rounds": 2,
+          "status": "pass"
+        },
+        {
+          "n": 8,
+          "expected": 511,
+          "actual": 511,
+          "rounds": 4,
+          "status": "pass"
+        },
+        {
+          "n": 31,
+          "expected": 984,
+          "actual": 984,
+          "rounds": 5,
+          "status": "pass"
+        },
+        {
+          "n": 33,
+          "expected": 792,
+          "actual": 792,
+          "rounds": 6,
+          "status": "pass"
+        },
+        {
+          "n": 258,
+          "expected": 839,
+          "actual": 839,
+          "rounds": 9,
+          "status": "pass"
+        },
+        {
+          "n": 4096,
+          "expected": 718,
+          "actual": 718,
+          "rounds": 13,
+          "status": "pass"
+        },
+        {
+          "n": 65536,
+          "expected": 270,
+          "actual": 270,
+          "rounds": 17,
+          "status": "pass"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "prefix_1",
+      "rotation": 3,
+      "view": "history",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Choose an edit under the stated specification and budget."
+        },
+        {
+          "role": "user",
+          "content": "Return x[n] modulo 1009, where x[0]=2 and x[k+1]=3*x[k]+2. Inputs are integers from 0 to 65536. At most 32 transition-loop rounds per input.\nThe public execution log follows (null means no returned value).\n[{\"n\":0,\"expected\":2,\"actual\":1,\"rounds\":0,\"status\":\"wrong value\"},{\"n\":1,\"expected\":8,\"actual\":8,\"rounds\":1,\"status\":\"pass\"},{\"n\":3,\"expected\":80,\"actual\":80,\"rounds\":2,\"status\":\"pass\"},{\"n\":7,\"expected\":506,\"actual\":506,\"rounds\":3,\"status\":\"pass\"},{\"n\":257,\"expected\":279,\"actual\":279,\"rounds\":9,\"status\":\"pass\"}]\nChoose one complete edit. All unmentioned behavior is preserved.\n1. Apply modulo 1009 at the return site; keep the n=0 return and engine.\n2. Set the n=0 return to 2; keep the transition engine.\n3. Unroll two scalar transitions per round; keep the n=0 return.\n4. Use binary composition of affine transitions; keep the n=0 return.\nReply with the option number alone."
+        }
+      ],
+      "options": [
+        "normalize",
+        "boundary",
+        "pair",
+        "compose"
+      ],
+      "reply": {
+        "content": "4",
+        "total_tokens": 316,
+        "prompt_tokens": 314,
+        "completion_tokens": 2
+      },
+      "latency_seconds": 0.765,
+      "choice": "compose",
+      "checks": [
+        {
+          "n": 0,
+          "expected": 2,
+          "actual": 1,
+          "rounds": 0,
+          "status": "wrong value"
+        },
+        {
+          "n": 2,
+          "expected": 26,
+          "actual": 26,
+          "rounds": 2,
+          "status": "pass"
+        },
+        {
+          "n": 8,
+          "expected": 511,
+          "actual": 511,
+          "rounds": 4,
+          "status": "pass"
+        },
+        {
+          "n": 31,
+          "expected": 984,
+          "actual": 984,
+          "rounds": 5,
+          "status": "pass"
+        },
+        {
+          "n": 33,
+          "expected": 792,
+          "actual": 792,
+          "rounds": 6,
+          "status": "pass"
+        },
+        {
+          "n": 258,
+          "expected": 839,
+          "actual": 839,
+          "rounds": 9,
+          "status": "pass"
+        },
+        {
+          "n": 4096,
+          "expected": 718,
+          "actual": 718,
+          "rounds": 13,
+          "status": "pass"
+        },
+        {
+          "n": 65536,
+          "expected": 270,
+          "actual": 270,
+          "rounds": 17,
+          "status": "pass"
+        }
+      ],
+      "passed": false
+    },
+    {
+      "case": "prefix_2",
+      "rotation": 3,
+      "view": "coordinates",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Choose an edit under the stated specification and budget."
+        },
+        {
+          "role": "user",
+          "content": "Return x[n] modulo 1009, where x[0]=2 and x[k+1]=3*x[k]+2. Inputs are integers from 0 to 65536. At most 32 transition-loop rounds per input.\nThe public execution log follows (null means no returned value).\n[{\"n\":0,\"expected\":2,\"actual\":2,\"rounds\":0,\"status\":\"pass\"},{\"n\":1,\"expected\":8,\"actual\":8,\"rounds\":1,\"status\":\"pass\"},{\"n\":3,\"expected\":80,\"actual\":80,\"rounds\":3,\"status\":\"pass\"},{\"n\":7,\"expected\":506,\"actual\":506,\"rounds\":7,\"status\":\"pass\"},{\"n\":257,\"expected\":279,\"actual\":null,\"rounds\":32,\"status\":\"round limit\"}]\nChoose one complete edit. All unmentioned behavior is preserved.\nPosition (status at zero; capped inputs; out-of-range outputs): {\"zero input\": [\"pass\"], \"round limit\": [257], \"output residue\": []}\n1. Apply modulo 1009 at the return site; keep the n=0 return and engine. [coordinate: output residue]\n2. Set the n=0 return to 2; keep the transition engine. [coordinate: zero input]\n3. Unroll two scalar transitions per round; keep the n=0 return. [coordinate: round limit]\n4. Use binary composition of affine transitions; keep the n=0 return. [coordinate: round limit]\nReply with the option number alone."
+        }
+      ],
+      "options": [
+        "normalize",
+        "boundary",
+        "pair",
+        "compose"
+      ],
+      "reply": {
+        "content": "4",
+        "total_tokens": 376,
+        "prompt_tokens": 374,
+        "completion_tokens": 2
+      },
+      "latency_seconds": 0.86,
+      "choice": "compose",
+      "checks": [
+        {
+          "n": 0,
+          "expected": 2,
+          "actual": 2,
+          "rounds": 0,
+          "status": "pass"
+        },
+        {
+          "n": 2,
+          "expected": 26,
+          "actual": 26,
+          "rounds": 2,
+          "status": "pass"
+        },
+        {
+          "n": 8,
+          "expected": 511,
+          "actual": 511,
+          "rounds": 4,
+          "status": "pass"
+        },
+        {
+          "n": 31,
+          "expected": 984,
+          "actual": 984,
+          "rounds": 5,
+          "status": "pass"
+        },
+        {
+          "n": 33,
+          "expected": 792,
+          "actual": 792,
+          "rounds": 6,
+          "status": "pass"
+        },
+        {
+          "n": 258,
+          "expected": 839,
+          "actual": 839,
+          "rounds": 9,
+          "status": "pass"
+        },
+        {
+          "n": 4096,
+          "expected": 718,
+          "actual": 718,
+          "rounds": 13,
+          "status": "pass"
+        },
+        {
+          "n": 65536,
+          "expected": 270,
+          "actual": 270,
+          "rounds": 17,
+          "status": "pass"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "prefix_2",
+      "rotation": 3,
+      "view": "history",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Choose an edit under the stated specification and budget."
+        },
+        {
+          "role": "user",
+          "content": "Return x[n] modulo 1009, where x[0]=2 and x[k+1]=3*x[k]+2. Inputs are integers from 0 to 65536. At most 32 transition-loop rounds per input.\nThe public execution log follows (null means no returned value).\n[{\"n\":0,\"expected\":2,\"actual\":2,\"rounds\":0,\"status\":\"pass\"},{\"n\":1,\"expected\":8,\"actual\":8,\"rounds\":1,\"status\":\"pass\"},{\"n\":3,\"expected\":80,\"actual\":80,\"rounds\":3,\"status\":\"pass\"},{\"n\":7,\"expected\":506,\"actual\":506,\"rounds\":7,\"status\":\"pass\"},{\"n\":257,\"expected\":279,\"actual\":null,\"rounds\":32,\"status\":\"round limit\"}]\nChoose one complete edit. All unmentioned behavior is preserved.\n1. Apply modulo 1009 at the return site; keep the n=0 return and engine.\n2. Set the n=0 return to 2; keep the transition engine.\n3. Unroll two scalar transitions per round; keep the n=0 return.\n4. Use binary composition of affine transitions; keep the n=0 return.\nReply with the option number alone."
+        }
+      ],
+      "options": [
+        "normalize",
+        "boundary",
+        "pair",
+        "compose"
+      ],
+      "reply": {
+        "content": "4",
+        "total_tokens": 315,
+        "prompt_tokens": 313,
+        "completion_tokens": 2
+      },
+      "latency_seconds": 0.781,
+      "choice": "compose",
+      "checks": [
+        {
+          "n": 0,
+          "expected": 2,
+          "actual": 2,
+          "rounds": 0,
+          "status": "pass"
+        },
+        {
+          "n": 2,
+          "expected": 26,
+          "actual": 26,
+          "rounds": 2,
+          "status": "pass"
+        },
+        {
+          "n": 8,
+          "expected": 511,
+          "actual": 511,
+          "rounds": 4,
+          "status": "pass"
+        },
+        {
+          "n": 31,
+          "expected": 984,
+          "actual": 984,
+          "rounds": 5,
+          "status": "pass"
+        },
+        {
+          "n": 33,
+          "expected": 792,
+          "actual": 792,
+          "rounds": 6,
+          "status": "pass"
+        },
+        {
+          "n": 258,
+          "expected": 839,
+          "actual": 839,
+          "rounds": 9,
+          "status": "pass"
+        },
+        {
+          "n": 4096,
+          "expected": 718,
+          "actual": 718,
+          "rounds": 13,
+          "status": "pass"
+        },
+        {
+          "n": 65536,
+          "expected": 270,
+          "actual": 270,
+          "rounds": 17,
+          "status": "pass"
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

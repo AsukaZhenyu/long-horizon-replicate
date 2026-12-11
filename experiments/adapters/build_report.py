@@ -1,7 +1,7 @@
 """Build the Adapter Experiment Report .docx from its Markdown source.
 
 No pandoc dependency: this script handles the small Markdown subset used by
-``docs/reports/Adapter-Experiment-Report.md`` (headings, paragraphs, bullet and
+``report-sources/Adapter-Experiment-Report.md`` (headings, paragraphs, bullet and
 numbered lists, fenced code, blockquotes, and pipe tables).
 """
 from __future__ import annotations
@@ -15,7 +15,7 @@ from docx.oxml.ns import qn
 from docx.shared import Pt
 
 REPO = Path(__file__).resolve().parents[2]
-SOURCE = REPO / "docs" / "reports" / "Adapter-Experiment-Report.md"
+SOURCE = Path(__file__).with_name("report-sources") / "Adapter-Experiment-Report.md"
 TARGET = REPO / "docs" / "reports" / "Adapter-Experiment-Report.docx"
 
 INLINE = re.compile(r"(\*\*.+?\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\))")

@@ -1,6 +1,6 @@
 """Freeze the math task sets and write runnable protocols.
 
-The design is in ``docs/plan/Math-Experimental-Design.md``.  This script makes
+The design is in ``docs/archive/plan-2026-11/Math-Experimental-Design.docx``. This script makes
 its L1/L2 subsets explicit and deterministic: every protocol carries a frozen
 task-id list, so a later run cannot silently pick different tasks.
 

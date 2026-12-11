@@ -379,7 +379,7 @@ pilot 第一轮还暴露了适配器编码 bug：R capsule 的 `results/output` 
 - 两阶段 runner：`experiments/adapters/repro_math_batch.py`、`protocols/math-batch-smoke.json`、`results/math-batch-smoke/summary.json`
 - 形式化数据来源与预检：`.cache/upstream/putnambench/lean4/formal/README.json`、`precheck.json`（本机缓存）
 - 非形式数学真实数据：`experiments/adapters/prepare_informal_data.py`、`protocols/math-informal-real.json`
-- 5090 环境：`docs/reports/5090-Setup.md`、`experiments/adapters/start_llama_text.sh`
+- 5090 环境：`docs/setup/5090-Setup.docx`、`experiments/adapters/start_llama_text.sh`
 - PutnamBench pilot：`experiments/adapters/repro_math_pilot.py`、`protocols/math-smoke.json`、`results/math-smoke/summary.json`
 - 非形式数学 smoke：`experiments/adapters/protocols/math-informal-smoke.json`、`results/math-informal-smoke/summary.json`
 - 数学适配器测试：`experiments/adapters/tests/test_content_adapters.py`（Lean 编译测试需 `RUN_LEAN_TESTS=1`）
@@ -393,4 +393,4 @@ pilot 第一轮还暴露了适配器编码 bug：R capsule 的 `results/output` 
 - 测试输出：`.cache/adapters/test-output.txt`（本机）
 - TB 2.1 oracle 日志：`.cache/adapters/oracle-regex-log.log`（本机）
 - LHTB 2048 空提交日志：`.cache/adapters/lhtb-2048-smoke.log`（本机）
-- 设计文档：`docs/plan/Motivation-and-Experimental-Design.docx` 的 Appendix: Adapter Design
+- 设计文档：`docs/archive/plan-2026-11/Motivation-and-Experimental-Design.docx` 的 Appendix: Adapter Design

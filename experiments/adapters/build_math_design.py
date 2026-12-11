@@ -1,4 +1,4 @@
-"""Build docs/plan/Math-Experimental-Design.docx from its Markdown source."""
+"""Rebuild the archived November 2026 math protocol document."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -6,8 +6,8 @@ from pathlib import Path
 import build_report
 
 REPO = Path(__file__).resolve().parents[2]
-build_report.SOURCE = REPO / "docs" / "plan" / "Math-Experimental-Design.md"
-build_report.TARGET = REPO / "docs" / "plan" / "Math-Experimental-Design.docx"
+build_report.SOURCE = Path(__file__).with_name("report-sources") / "Math-Experimental-Design.md"
+build_report.TARGET = REPO / "docs" / "archive" / "plan-2026-11" / "Math-Experimental-Design.docx"
 
 
 def main() -> int:
